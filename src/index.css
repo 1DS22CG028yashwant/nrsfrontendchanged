@@ -1,13 +1,170 @@
-body {
+/* Reset */
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+/* Base Typography */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif, "Work Sans";
+  background-image: url('./Components/Assets/pattern.png'); /* ✅ Correct relative path */
+  background-repeat: repeat;
+  background-size: auto;
+  background-position: top left;
+  background-color: #fffaf5;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+/* Code Styling */
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+  background-color: #f5f5f7;
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+}
+
+/* Pattern Background Wrapper */
+.pattern-wrapper {
+  background-image: url('./Components/Assets/pattern.png'); /* ✅ relative path from index.css */
+  background-repeat: repeat;
+  background-position: top left;
+  background-size: auto;
+  background-color: white;
+  padding-top: 2rem;
+}
+
+
+
+/* Hidden Pattern Overlay Image */
+.pattern-image {
+  opacity: 0;
+}
+
+/* Apple-style Utility Classes (for reuse) */
+.apple-shadow {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.apple-rounded {
+  border-radius: 20px;
+}
+
+.apple-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+a {
+  color: #0071e3;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: #005bb5;
+}
+
+/* Smooth transitions */
+button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+button {
+  background-color: #0071e3;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background-color: #005bb5;
+}
+
+/* Scrollbar (optional, minimal style) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+}
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide Up */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade In with Delay (for staggered child items) */
+@keyframes fadeInDelayed {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+[data-aos] {
+  will-change: transform, opacity;
+}
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
 }

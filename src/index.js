@@ -3,15 +3,30 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import HomeContextProvider from './Context/HomeContext';
+import { LoaderProvider } from './Context/LoaderContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <div
+      style={{
+        backgroundImage: 'url("/images/pattern.png")',
+        backgroundRepeat: 'repeat',
+        backgroundSize: 'auto',
+        backgroundAttachment: 'fixed',
+        backgroundColor: '#fffaf5',
+        minHeight: '100vh',
+      }}
+    >
+      <HomeContextProvider>
+        <LoaderProvider>
+          <App />
+        </LoaderProvider>
+      </HomeContextProvider>
+    </div>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+// Performance report (optional)
 reportWebVitals();

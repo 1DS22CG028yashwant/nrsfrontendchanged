@@ -1,0 +1,290 @@
+.about-section {
+  background: linear-gradient(to bottom, #fffdf9 0%, #fdf3e6 50%, #fff5ea 100%);
+  padding: 100px 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+  color: #2e1d0e;
+}
+
+/* Timeline Structure */
+.timeline-wrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: linear-gradient(to bottom, #f5d7a6, #d9b38c);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.glowing-dot {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #ffc75f;
+  border-radius: 50%;
+  box-shadow: 0 0 24px 8px rgba(255, 199, 95, 0.6);
+  z-index: 2;
+  transition: top 0.3s ease;
+}
+
+/* Timeline Items */
+.timeline-entry {
+  position: relative;
+  z-index: 3;
+  margin: 100px 0;
+}
+
+.timeline-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.timeline-entry.left .timeline-inner {
+  flex-direction: row;
+}
+
+.timeline-entry.right .timeline-inner {
+  flex-direction: row-reverse;
+}
+
+.timeline-img {
+  width: 300px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.timeline-content {
+  max-width: 460px;
+  padding: 24px;
+  background: #fffaf5;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(211, 155, 96, 0.1);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.timeline-content h3 {
+  font-size: 20px;
+  color: #e08c3c;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.timeline-content h4 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #4b2e1e;
+  margin-bottom: 10px;
+}
+
+.timeline-content p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* 🍬 Sweet Hover Emoji */
+.timeline-content:hover::after {
+  content: "🍬";
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  font-size: 22px;
+  transition: opacity 0.3s ease;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .timeline-entry {
+    margin: 60px 0;
+  }
+
+  .timeline-inner {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .timeline-img {
+    width: 90%;
+  }
+
+  .timeline-content {
+    width: 100%;
+  }
+
+  .timeline-line {
+    left: 12px;
+  }
+
+  .glowing-dot {
+    left: 12px;
+  }
+}
+.founder-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 120px;
+  text-align: center;
+  gap: 32px;
+}
+
+.founder-frame {
+  padding: 12px;
+  border: 8px solid #e0c9a6;
+  border-radius: 20px;
+  box-shadow: 0 0 0 10px #fff5ea, 0 12px 30px rgba(0, 0, 0, 0.1);
+  background: #fffaf5;
+}
+
+.founder-frame img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.founder-info h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4b2e1e;
+  margin-bottom: 16px;
+}
+
+.founder-info p {
+  font-size: 18px;
+  max-width: 700px;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .founder-frame img {
+    width: 200px;
+    height: auto;
+  }
+
+  .founder-info h2 {
+    font-size: 22px;
+  }
+
+  .founder-info p {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+}
+.timeline-img[src*="mandharakuppam"] {
+  transform: rotate(270deg);
+  object-fit: cover;
+}
+.timeline-img[src*="township"] {
+  transform: rotate(270deg);
+  object-fit: cover;
+}
+.timeline-img[src*="indiranagar"] {
+  transform: rotate(270deg);
+  object-fit: cover;
+}
+.timeline-img[src*="1982"] {
+  transform: rotate(270deg);
+  object-fit: cover;
+}
+/* ===== Extra Responsive Styles ===== */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+  .about-section {
+    padding: 80px 40px;
+  }
+
+  .timeline-img {
+    width: 250px;
+  }
+
+  .timeline-content {
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  .founder-frame img {
+    width: 220px;
+    height: auto;
+  }
+
+  .founder-info p {
+    font-size: 17px;
+  }
+}
+
+/* Tablets & Large Mobiles */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+
+  .timeline-line {
+    left: 20px;
+  }
+
+  .glowing-dot {
+    left: 20px;
+  }
+
+  .timeline-content {
+    padding: 16px;
+  }
+
+  .founder-frame img {
+    width: 200px;
+  }
+
+  .founder-info p {
+    padding: 0 15px;
+  }
+}
+
+/* Small Mobiles */
+@media (max-width: 480px) {
+  .timeline-img {
+    width: 100%;
+  }
+
+  .timeline-content h3 {
+    font-size: 18px;
+  }
+
+  .timeline-content h4 {
+    font-size: 20px;
+  }
+
+  .timeline-content p {
+    font-size: 15px;
+  }
+
+  .founder-info h2 {
+    font-size: 20px;
+  }
+
+  .founder-info p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}

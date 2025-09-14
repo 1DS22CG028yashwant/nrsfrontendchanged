@@ -1,0 +1,21 @@
+.excellence-section {
+  background-color: #fdf9f4; /* matches your screenshot */
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.excellence-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e2a36; /* dark navy look */
+  margin-bottom: 20px;
+}
+
+.excellence-section p {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.6;
+}

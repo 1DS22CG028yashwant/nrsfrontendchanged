@@ -1,0 +1,156 @@
+:root{
+  --accent-red: #e44e4e;
+  --bg-soft: #fff8f6;
+  --card-bg: #ffffff;
+  --muted: #8e8e93;
+  --shadow: 0 10px 30px rgba(0,0,0,0.05);
+  --radius: 14px;
+  --gap: 28px;
+  --content-max: 1200px;
+}
+
+/* Section base */
+.popular {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 18px;
+  box-sizing: border-box;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Quicksand", sans-serif;
+}
+
+/* Title area */
+.popular-title {
+  text-align: center;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: var(--content-max);
+}
+
+.popular-title h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+}
+
+.popular-title hr {
+  width: 160px;
+  height: 5px;
+  border-radius: 6px;
+  background: var(--accent-red);
+  border: none;
+  margin: 12px auto 0;
+}
+
+/* Grid / Items container */
+.popular-item {
+  margin-top: 36px;
+  width: 100%;
+  max-width: var(--content-max);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  justify-items: center;
+  align-items: start;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+/* Wrap each Items card wrapper */
+.popular-item > * {
+  width: 100%;
+  max-width: 320px; /* matches Items default card width */
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--card-bg);
+  padding: 10px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* Slight lift on hover */
+.popular-item > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(228,78,78,0.06);
+}
+
+/* Skeleton placeholders shown while loading */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 0 10px;
+}
+
+.skeleton-card {
+  height: 380px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f7f3f3 0%, #fcfcfc 50%, #f7f3f3 100%);
+  box-shadow: var(--shadow);
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* error message */
+.popular-error {
+  color: var(--muted);
+  padding: 24px;
+  text-align: center;
+}
+
+/* ===== Responsive breakpoints ===== */
+@media (max-width: 1280px) {
+  .popular-item, .skeleton-grid { grid-template-columns: repeat(3, 1fr); }
+  .popular-title h2 { font-size: 30px; }
+  .popular-title hr { width: 140px; }
+  .skeleton-card { height: 340px; }
+}
+
+@media (max-width: 1024px) {
+  .popular-item, .skeleton-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .popular { padding: 48px 16px; }
+  .popular-title h2 { font-size: 28px; }
+  .skeleton-card { height: 320px; }
+}
+
+/* Mobile: 1-column stacked list for best UX, and touch-friendly spacing */
+@media (max-width: 600px) {
+  .popular {
+    padding: 36px 12px;
+  }
+  .popular-item, .skeleton-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .popular-item > * {
+    max-width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .skeleton-card { height: 280px; border-radius: 12px; }
+}
+
+/* Optional: if you prefer horizontal swipe on very small devices, uncomment below */
+/*
+@media (max-width: 600px) {
+  .popular-item {
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    padding: 12px;
+  }
+  .popular-item > * { flex:0 0 85%; max-width: 85%; }
+}
+*/

@@ -1,0 +1,165 @@
+/* 🔶 Container Setup */
+.newcollections {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+  margin-bottom: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+}
+
+/* 🔶 Heading */
+.newcollections h1 {
+  color: #e94b4b; /* 🔴 red heading */
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 0px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* 🔶 Tabs Section */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0px;
+  border: 2px solid #f28a8c;
+  border-radius: 999px;
+  background-color: #ffe5e5;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 4px;
+  flex-wrap: wrap; /* ✅ ensures wrap on mobile */
+}
+
+.category-tabs button {
+  padding: 10px 26px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e94b4b;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  outline: none;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+.category-tabs button.active {
+  background: linear-gradient(90deg, #e94b4b, #e64a4a);
+  color: white;
+  font-weight: 700;
+}
+
+.category-tabs button:not(:last-child) {
+  border-right: 1px solid #f5a5a7;
+}
+
+/* 🔶 Carousel Wrapper */
+.carousel-wrapper {
+  position: relative;
+  width: 95%;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+/* 🔶 Carousel Track */
+.collections-outer {
+  overflow: hidden;
+  width: 100%;
+}
+
+.collections-inner {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 30px;
+}
+
+/* 🔶 Each Slide Item */
+.collection-slide {
+  flex: 0 0 auto;
+  width: 260px;
+  box-sizing: border-box;
+  font-weight: 700;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.collection-slide:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(233, 75, 75, 0.25);
+  border-radius: 10px;
+}
+
+/* 🔶 Arrow Buttons */
+.arrow-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #e94b4b, #e64a4a);
+  color: white;
+  border: none;
+  font-size: 22px;
+  padding: 10px 16px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(233, 75, 75, 0.35);
+  transition: background-color 0.3s, transform 0.2s ease;
+  font-weight: 700;
+}
+
+.arrow-button:hover {
+  background: #c52f31;
+  transform: scale(1.05);
+}
+
+.arrow-left { left: 5px; }
+.arrow-right { right: 5px; }
+
+/* 🔶 Scrollable container */
+.scroll-container {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 20px 0;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+.scroll-container.active-drag { cursor: grabbing; }
+.scroll-container::-webkit-scrollbar { display: none; }
+
+/* 🔶 Responsive Breakpoints */
+@media (max-width: 1280px) {
+  .newcollections h1 { font-size: 22px; }
+  .collection-slide { width: 220px; }
+  .arrow-button { font-size: 20px; padding: 8px 12px; }
+}
+
+@media (max-width: 1024px) {
+  .newcollections h1 { font-size: 20px; }
+  .collection-slide { width: 200px; }
+}
+
+@media (max-width: 768px) {
+  .newcollections h1 { font-size: 18px; }
+  .scroll-container { gap: 16px; padding: 16px 0; }
+  .collection-slide { width: 170px; }
+  /* Hide arrows on mobile (touch swipe works better) */
+  .arrow-button { display: none; }
+}
+
+@media (max-width: 500px) {
+  .newcollections h1 { font-size: 16px; }
+  .category-tabs button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .collection-slide { width: 150px; }
+}

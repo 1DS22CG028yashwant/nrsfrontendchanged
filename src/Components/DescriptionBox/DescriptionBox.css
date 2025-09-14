@@ -1,0 +1,35 @@
+.descriptionbox-accordion {
+  max-width: 800px;
+  margin: 40px auto;
+  font-family: "Segoe UI", sans-serif;
+  border-top: 1px solid #ddd;
+}
+
+.accordion-section {
+  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  color: #222;
+  transition: color 0.2s ease;
+}
+
+.accordion-header:hover {
+  color: #d35400;
+}
+
+.accordion-header span {
+  font-size: 20px;
+}
+
+.accordion-content {
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+}

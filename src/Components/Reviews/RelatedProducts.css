@@ -1,0 +1,93 @@
+/* RelatedProducts.css - horizontal touch + drag + snap layout */
+
+.relatedproducts {
+  margin: 28px 0;
+  padding: 0 12px;
+}
+
+/* Apple-style title: bold, centered, crisp */
+.rp-heading {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;               /* bold, Apple-like */
+  font-size: 20px;                /* adjust if you want slightly larger/smaller */
+  letter-spacing: -0.01em;        /* subtle tightening like Apple */
+  color: #171717;
+  margin: 0 0 12px 0;
+  text-align: center;             /* center the title */
+  display: block;
+  width: 100%;
+}
+
+/* ensure the HR and heading visually center as a unit */
+.rp-hr {
+  margin: 8px auto 16px auto;
+  width: 80%;
+  max-width: 720px;
+}
+
+
+/* wrapper keeps placeholders / errors aligned */
+.relatedproducts-scroll-wrapper {
+  position: relative;
+}
+
+/* horizontal row */
+.relatedproducts-row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; /* smooth momentum */
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  align-items: stretch;
+  touch-action: pan-x; /* allow horizontal pan on touch devices */
+  cursor: grab; /* desktop grab cursor */
+}
+
+/* when dragging */
+.relatedproducts-row.active-drag {
+  cursor: grabbing;
+}
+
+/* each item cell — makes the card "touch" and flush aligned */
+.relatedproducts-cell {
+  scroll-snap-align: start;
+  flex: 0 0 auto;    /* don't shrink */
+  width: 260px;      /* matches Items card width — adjust if Items width changes */
+  box-sizing: border-box;
+  padding-bottom: 4px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* placeholders / messages */
+.rp-placeholder,
+.rp-error,
+.rp-no {
+  padding: 18px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* hide default scrollbar but keep functionality */
+.relatedproducts-row::-webkit-scrollbar { height: 10px; }
+.relatedproducts-row::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 6px; }
+.relatedproducts-row::-webkit-scrollbar-track { background: transparent; }
+
+/* responsive sizing */
+@media (max-width: 1024px) {
+  .relatedproducts-cell { width: 220px; }
+}
+
+@media (max-width: 768px) {
+  .relatedproducts-row { gap: 12px; padding: 10px 6px; }
+  .relatedproducts-cell { width: 180px; }
+}
+
+@media (max-width: 420px) {
+  .relatedproducts-cell { width: 160px; }
+}
